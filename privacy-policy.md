@@ -188,6 +188,8 @@ your custom urges and avoiding entries, your price events and daily prices, your
 trades, your holdings, the reports you filed and the accounts you blocked, and
 which devices are registered.
 
+The export also carries your **email address** and which way you sign in.
+
 For security reasons the export deliberately leaves out your password hash, your
 session tokens and your push tokens. It also does not include reports other
 people have filed **about** you, since those are not yours to read.
@@ -212,7 +214,9 @@ exists.
 **What deliberately survives, and why:**
 
 - **A minimal record of the account itself.** Your username is replaced with an
-  anonymous one, your password is replaced with an unusable random value, and
+  anonymous one, your email address is erased, the record of how you signed in
+  is deleted outright, any password is replaced with an unusable random value,
+  and
   the profile is marked deleted. Your username is released and someone else may
   register it later.
 - **Your ticker symbol is kept forever**, so it is never reissued to somebody
