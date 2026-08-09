@@ -50,7 +50,7 @@
 <body>
 <main>
 <h1>Privacy Policy — LTFI</h1>
-<p class="updated">Last updated: 9 August 2026</p>
+<p class="updated">Last updated: 10 August 2026</p>
 <p>LTFI is a small app made by one person. It is currently distributed through TestFlight to a handful of testers.</p>
 <p>This policy explains what the app records about you, where it is kept, who else can see it, and how to get a copy or delete it. It is written to be read, not to be survived.</p>
 <p>Questions about anything here: <strong><a href="mailto:emily.pfeiffer9685@carpecool.fr">emily.pfeiffer9685@carpecool.fr</a></strong></p>
@@ -71,10 +71,12 @@
 <ul>
 <li>The <strong>username</strong> you choose.</li>
 <li>The <strong>ticker symbol</strong> you choose. This is effectively permanent — the app tells you so when you pick it.</li>
-<li>Your <strong>password</strong>, stored only as a bcrypt hash. The plain password is never written down anywhere, which is also why there is <strong>no password reset and no account recovery</strong>. If you lose it, the account is not retrievable.</li>
+<li>Your <strong>email address</strong>, and which way you signed in — Apple, Google, or an emailed link. Apple and Google tell the app your address when you approve the sign-in; they are not told anything about you in return, and they never learn what you log. <strong>If you use Apple's "Hide My Email", the app only ever sees the forwarding address Apple invents for it, and never your real one.</strong></li>
+<li>Your <strong>password</strong>, if you have one — stored only as a bcrypt hash, never in a readable form. Most accounts have no password at all. Where there is one there is <strong>no password reset and no account recovery</strong>: if you lose it, that way in is gone.</li>
 <li>The date you signed up.</li>
 <li>A record of <strong>sign-in attempts</strong> against your username, successful and failed, used to slow down password guessing. This records the username tried and whether it worked — not your IP address or location.</li>
 </ul>
+<p>Your email address is used for <strong>one thing</strong>: identifying your account when you sign in. There is no mailing list, no product email, and nothing is ever sent to it except the sign-in link you asked for.</p>
 <h3>What you log</h3>
 <p>This is the heart of the app, and it is the most sensitive thing in it:</p>
 <ul>
@@ -109,7 +111,7 @@
 <li>No location, no contacts, no photos, no microphone, no health data.</li>
 <li>No advertising identifier, and no advertising of any kind.</li>
 <li>No IP address logging by the app.</li>
-<li><strong>No analytics and no crash reporting.</strong> There is no Sentry, no Firebase, no Amplitude, no Mixpanel, no PostHog. This was a deliberate decision: the app's subject matter is confessions, and no third party is going to receive them.</li>
+<li><strong>No analytics and no crash reporting.</strong> There is no Sentry, no Firebase, no Amplitude, no Mixpanel, no PostHog. This was a deliberate decision: the app's subject matter is confessions, and no third party is going to receive them. Signing in with Google does not change this — it uses Google's sign-in library directly and no Firebase project is involved.</li>
 </ul>
 <hr>
 <h2>Where it is kept</h2>
@@ -137,7 +139,8 @@
 <p>Listing yourself also means other users can buy or short your stock, and the Market list shows your username, price and recent price line to everyone.</p>
 <hr>
 <h2>What leaves the database, and where it goes</h2>
-<p>One thing, in one direction.</p>
+<p>Two things, both in one direction.</p>
+<p><strong>Sign-in.</strong> When you sign in with Apple or Google, that conversation happens between your phone and them — the app is handed the result. When you ask for an emailed link, your address goes to the service that sends the mail so that it can be delivered. None of them is told anything about what you log, and none of them can read anything in the app.</p>
 <p>If you turn notifications on, the app sends push notifications through <strong>Expo's push service</strong> and then Apple's or Google's, which is the only way a notification can reach a phone. A notification about somebody trading your stock carries: your device's push token, the other person's username, a number of shares and a dollar amount. A notification to the moderator about a report carries a reference code and a reason, and never a username.</p>
 <p><strong>No notification ever contains anything you logged</strong> — no urge, no note, no feeling, no reflection. Deadline reminders do name the urge, but those are created and shown by your own phone and never leave it.</p>
 <p>If you use <strong>Export</strong>, the file is handed to iOS's share sheet and where it goes after that is entirely your choice.</p>
@@ -165,7 +168,8 @@
 <hr>
 <h2>Security</h2>
 <ul>
-<li>Passwords are hashed with <strong>bcrypt</strong> (cost 12) and never stored in a readable form.</li>
+<li>Passwords, where an account has one, are hashed with <strong>bcrypt</strong> (cost 12) and never stored in a readable form.</li>
+<li>Signing in with Apple or Google never gives the app your password for those accounts. They hand the app a signed, single-use pass proving who you are, and the app trades that for its own session token immediately and discards it.</li>
 <li>Sign-in produces a session token that is shown to your device once and stored in the <strong>iOS keychain</strong>. Only a SHA-256 hash of it is kept on the server.</li>
 <li>The database enforces per-user access rules, so one account cannot read another's private rows.</li>
 <li>No system is perfectly secure, and this one is a personal project rather than an audited commercial service. That is worth knowing before you write something in it you could not stand to have exposed.</li>

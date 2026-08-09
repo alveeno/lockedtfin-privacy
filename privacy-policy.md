@@ -1,6 +1,6 @@
 # Privacy Policy — LTFI
 
-**Last updated: 9 August 2026**
+**Last updated: 10 August 2026**
 
 LTFI is a small app made by one person. It is currently distributed
 through TestFlight to a handful of testers.
@@ -40,13 +40,24 @@ controller and can be reached at **emily.pfeiffer9685@carpecool.fr**.
 - The **username** you choose.
 - The **ticker symbol** you choose. This is effectively permanent — the app
   tells you so when you pick it.
-- Your **password**, stored only as a bcrypt hash. The plain password is never
-  written down anywhere, which is also why there is **no password reset and no
-  account recovery**. If you lose it, the account is not retrievable.
+- Your **email address**, and which way you signed in — Apple, Google, or an
+  emailed link. Apple and Google tell the app your address when you approve the
+  sign-in; they are not told anything about you in return, and they never learn
+  what you log.
+  **If you use Apple's "Hide My Email", the app only ever sees the forwarding
+  address Apple invents for it, and never your real one.**
+- Your **password**, if you have one — stored only as a bcrypt hash, never in a
+  readable form. Most accounts have no password at all. Where there is one there
+  is **no password reset and no account recovery**: if you lose it, that way in
+  is gone.
 - The date you signed up.
 - A record of **sign-in attempts** against your username, successful and failed,
   used to slow down password guessing. This records the username tried and
   whether it worked — not your IP address or location.
+
+Your email address is used for **one thing**: identifying your account when you
+sign in. There is no mailing list, no product email, and nothing is ever sent to
+it except the sign-in link you asked for.
 
 ### What you log
 
@@ -96,6 +107,8 @@ records of the person whose stock you traded, and vice versa.
 - **No analytics and no crash reporting.** There is no Sentry, no Firebase, no
   Amplitude, no Mixpanel, no PostHog. This was a deliberate decision: the app's
   subject matter is confessions, and no third party is going to receive them.
+  Signing in with Google does not change this — it uses Google's sign-in library
+  directly and no Firebase project is involved.
 
 ---
 
@@ -143,7 +156,13 @@ Market list shows your username, price and recent price line to everyone.
 
 ## What leaves the database, and where it goes
 
-One thing, in one direction.
+Two things, both in one direction.
+
+**Sign-in.** When you sign in with Apple or Google, that conversation happens
+between your phone and them — the app is handed the result. When you ask for an
+emailed link, your address goes to the service that sends the mail so that it
+can be delivered. None of them is told anything about what you log, and none of
+them can read anything in the app.
 
 If you turn notifications on, the app sends push notifications through
 **Expo's push service** and then Apple's or Google's, which is the only way a
@@ -220,8 +239,11 @@ if the notification service reports the device is no longer reachable.
 
 ## Security
 
-- Passwords are hashed with **bcrypt** (cost 12) and never stored in a readable
-  form.
+- Passwords, where an account has one, are hashed with **bcrypt** (cost 12) and
+  never stored in a readable form.
+- Signing in with Apple or Google never gives the app your password for those
+  accounts. They hand the app a signed, single-use pass proving who you are, and
+  the app trades that for its own session token immediately and discards it.
 - Sign-in produces a session token that is shown to your device once and stored
   in the **iOS keychain**. Only a SHA-256 hash of it is kept on the server.
 - The database enforces per-user access rules, so one account cannot read
