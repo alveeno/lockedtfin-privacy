@@ -1,6 +1,6 @@
-# LockedTFIn — privacy policy
+# LTFI — privacy policy
 
-This repository exists for one reason: to serve the LockedTFIn privacy policy at
+This repository exists for one reason: to serve the LTFI privacy policy at
 a public URL, because Apple requires one for TestFlight external testing and for
 App Store submission.
 

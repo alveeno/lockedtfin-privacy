@@ -1,8 +1,8 @@
-# Privacy Policy — LockedTFIn
+# Privacy Policy — LTFI
 
-**Last updated: 1 August 2026**
+**Last updated: 9 August 2026**
 
-LockedTFIn is a small app made by one person. It is currently distributed
+LTFI is a small app made by one person. It is currently distributed
 through TestFlight to a handful of testers.
 
 This policy explains what the app records about you, where it is kept, who else
@@ -28,7 +28,7 @@ Questions about anything here: **emily.pfeiffer9685@carpecool.fr**
 
 ## Who is responsible for your data
 
-LockedTFIn is an independent project, not a company. The developer is the data
+LTFI is an independent project, not a company. The developer is the data
 controller and can be reached at **emily.pfeiffer9685@carpecool.fr**.
 
 ---
