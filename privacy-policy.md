@@ -188,10 +188,12 @@ your custom urges and avoiding entries, your price events and daily prices, your
 trades, your holdings, the reports you filed and the accounts you blocked, and
 which devices are registered.
 
-The export also carries your **email address** and which way you sign in.
-
 For security reasons the export deliberately leaves out your password hash, your
-session tokens and your push tokens. It also does not include reports other
+session tokens and your push tokens.
+
+It does not currently include your **email address** or which way you sign in.
+Those are the two things it is missing; ask at the address above and they will be
+sent to you. It also does not include reports other
 people have filed **about** you, since those are not yours to read.
 
 ---
