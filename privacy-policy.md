@@ -9,7 +9,7 @@ This policy explains what the app records about you, where it is kept, who else
 can see it, and how to get a copy or delete it. It is written to be read, not to
 be survived.
 
-Questions about anything here: **emily.pfeiffer9685@carpecool.fr**
+Questions about anything here: **alveenou@gmail.com**
 
 ---
 
@@ -29,7 +29,7 @@ Questions about anything here: **emily.pfeiffer9685@carpecool.fr**
 ## Who is responsible for your data
 
 LTFI is an independent project, not a company. The developer is the data
-controller and can be reached at **emily.pfeiffer9685@carpecool.fr**.
+controller and can be reached at **alveenou@gmail.com**.
 
 ---
 
@@ -272,7 +272,7 @@ you should be 18 or older to use it.
 You can export everything and delete everything from inside the app, at any
 time, without asking anyone. If you want a correction, a question answered, or
 anything else regarding your data, email
-**emily.pfeiffer9685@carpecool.fr** and you will get a reply.
+**alveenou@gmail.com** and you will get a reply.
 
 ---
 
@@ -285,4 +285,4 @@ will be mentioned in the app.
 
 ## Contact
 
-**emily.pfeiffer9685@carpecool.fr**
+**alveenou@gmail.com**
